@@ -1,0 +1,1315 @@
+
+/* =========================
+   AL WADI - MAIN DESIGN
+========================= */
+
+/* المتغيرات */
+:root {
+    --bg: #090d18;
+    --surface: #111827;
+    --accent: #ff9a3c;
+    --text: #ffffff;
+    --muted: #a4adbd;
+    --border: rgba(255,255,255,0.1);
+}
+
+/* الإعدادات العامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+/* الحاوية */
+header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9,13,24,0.9);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+/* القائمة */
+nav {
+    max-width: 1150px;
+    margin: auto;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav ul a {
+    color: var(--text);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: var(--accent);
+}
+
+/* الأقسام العامة */
+section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 90px 5%;
+}
+
+/* الواجهة الرئيسية */
+#home {
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rba(255,154,60,0.13),
+            transparent 40%
+        );
+}
+
+#home > p:first-child {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    line-height: 1.4;
+    margin: 15px 0;
+}
+
+#home > p:nth-of-type(2) {
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 25px;
+}
+
+/* الأزرار */
+#home > a,
+#contact a {
+    display: inline-block;
+    background: var(--accent);
+    color: #111;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#home > a:hover,
+#contact a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(255,154,60,0.25);
+}
+
+/* عناوين الأقسام */
+h2 {
+    font-size: 32px;
+    color: var(--accent);
+    margin-bottom: 25px;
+}
+
+/* قسم التعريف */
+#about p {
+    color: var(--muted);
+    max-width: 750px;
+}
+
+/* المهارات */
+#skills ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+}
+
+#skills li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 12px 25px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+#skills li:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+/* المشاريع */
+#projects {
+    display: block;
+}
+
+#projects article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    margin: 15px 0;
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+#projects article:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+}
+
+#projects article h3 {
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+/* التواصل */
+#contact p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* التذييل */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+}
+
+/* الهواتف */
+@media (max-width: 650px) {
+
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    #home {
+        min-height: 500px;
+    }
+
+    h2 {
+        font-size: 27px;
+    }
+
+/* أزرار التحكم */
+
+#menu-btn,
+#theme-btn {
+    background: var(--accent);
+    color: #111;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#menu-btn {
+    display: none;
+    font-size: 20px;
+}
+
+/* الوضع الفاتح */
+
+body.light-mode {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --text: #172033;
+    --muted: #5d6878;
+    --border: rgba(0,0,0,0.12);
+}
+
+body.light-mode header {
+    background: rgba(243,245,248,0.92);
+}
+
+/* ظهور العناصر */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease,
+                transform 0.7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* قائمة الهاتف */
+
+@media (max-width: 650px) {
+
+    #menu-btn {
+        display: block;
+    }
+
+    nav {
+        position: relative;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        padding: 15px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+}
+/* Accessibility improvements */
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Prevent horizontal overflow */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Smooth animation support */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+  
+/* تحسين شريط الهاتف */
+
+@media (max-width: 650px) {
+
+    nav {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 5%;
+    }
+
+    nav ul {
+        grid-column: 1 / -1;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    #menu-btn,
+    #theme-btn {
+        white-space: nowrap;
+    }
+
+    section {
+        padding: 48px 6%;
+    }
+
+    #home {
+        min-height: 440px;
+    }
+  
+/* =========================
+   AL WADI 2.0
+   HERO REDESIGN
+========================= */
+
+#home {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    min-height: 620px;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-label {
+    color: var(--accent);
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.5;
+}
+
+.hero-content > p:not(.hero-label) {
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 25px;
+}
+
+.hero-content > a {
+    display: inline-block;
+    background: var(--accent);
+    color: #111;
+    padding: 13px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-content > a:hover {
+    transform: translateY(-4px);
+}
+
+/* بطاقة الهوية */
+
+.hero-visual {
+    flex: 0 1 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 330px;
+    min-height: 330px;
+    padding: 35px 20px;
+    border: 1px solid rgba(255,154,60,0.3);
+    border-radius: 25px;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255,154,60,0.15),
+            transparent 70%
+        ),
+        var(--surface);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+.profile-symbol {
+    width: 110px;
+    height: 110px;
+    border-radius: 30px;
+    background: var(--accent);
+    color: #111;
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    box-shadow: 0 0 35px rgba(255,154,60,0.2);
+}
+
+.profile-card h2 {
+    margin-bottom: 5px;
+    font-size: 25px;
+}
+
+.profile-card p {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    direction: ltr;
+}
+
+.profile-line {
+    width: 65px;
+    height: 3px;
+    background: var(--accent);
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.profile-card span {
+    color: var(--muted);
+    font-size: 13px;
+    direction: ltr;
+}
+
+/* الهاتف */
+
+@media (max-width: 650px) {
+
+    #home {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        min-height: auto;
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-visual {
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .profile-card {
+        max-width: 280px;
+        min-height: 270px;
+    }
+
+    .profile-symbol {
+        width: 90px;
+        height: 90px;
+        font-size: 55px;
+    }
+
+
+/* =========================
+   ABOUT ME - PROFILE CARD
+========================= */
+
+#about {
+    display: block;
+}
+
+.about-heading {
+    margin-bottom: 35px;
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 3px;
+    direction: ltr;
+    display: inline-block;
+}
+
+.about-heading h2 {
+    margin: 8px 0;
+}
+
+.about-heading > p {
+    color: var(--muted);
+}
+
+/* بطاقة التعريف */
+
+.about-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.about-card:hover {
+    border-color: rgba(255,154,60,0.5);
+    transform: translateY(-4px);
+}
+
+/* الصورة الرمزية */
+
+.about-avatar {
+    flex-shrink: 0;
+    width: 125px;
+    height: 125px;
+    display: grid;
+    place-items: center;
+    border-radius: 28px;
+    background: linear-gradient(
+        135deg,
+        #ffb15c,
+        #ff8528
+    );
+    color: #111;
+    font-size: 75px;
+    font-weight: bold;
+    box-shadow: 0 10px 35px rgba(255,154,60,0.15);
+}
+
+/* المعلومات */
+
+.about-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.about-info h3 {
+    color: var(--accent);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.about-info > p {
+    color: var(--muted);
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+/* التفاصيل */
+
+.about-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.detail-item {
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border);
+}
+
+.detail-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.detail-item strong {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* تصميم الهاتف */
+
+@media (max-width: 650px) {
+
+    .about-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+        gap: 22px;
+    }
+
+    .about-avatar {
+        width: 95px;
+        height: 95px;
+        font-size: 58px;
+        border-radius: 22px;
+    }
+
+    .about-info {
+        width: 100%;
+    }
+
+    .about-info h3 {
+        font-size: 22px;
+    }
+
+    .about-details {
+        grid-template-columns: 1fr;
+    }
+
+
+/* =========================
+   AL WADI - SKILLS SYSTEM
+========================= */
+
+#skills {
+    display: block;
+}
+
+.skills-heading {
+    margin-bottom: 35px;
+}
+
+.skills-heading h2 {
+    margin: 8px 0;
+}
+
+.skills-heading > p {
+    color: var(--muted);
+}
+
+/* شبكة المهارات */
+
+.skills-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(135px, 1fr));
+    gap: 15px;
+}
+
+/* بطاقة المهارة */
+
+.skill-card {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.skill-card.active {
+    border-color: var(--accent);
+    background: rgba(255,154,60,0.09);
+    box-shadow: 0 8px 25px rgba(255,154,60,0.08);
+}
+
+.skill-icon {
+    font-size: 32px;
+}
+
+.skill-card strong {
+    font-size: 16px;
+}
+
+.skill-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* تفاصيل المهارة */
+
+.skill-details {
+    margin-top: 25px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    min-height: 175px;
+    transition: 0.3s;
+}
+
+.skill-details h3 {
+    color: var(--accent);
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.skill-details > p {
+    color: var(--muted);
+    line-height: 2;
+}
+
+/* حالة التعلم */
+
+.learning-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #35c78a;
+}
+
+/* الهاتف */
+
+@media (max-width: 450px) {
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .skill-card {
+        padding: 20px 8px;
+    }
+
+    .skill-details {
+        padding: 20px;
+    }
+
+
+/* =========================
+   PROJECTS SHOWCASE
+========================= */
+
+#projects {
+    display: block;
+}
+
+.projects-heading {
+    margin-bottom: 30px;
+}
+
+.projects-heading h2 {
+    margin: 8px 0;
+}
+
+.projects-heading p {
+    color: var(--muted);
+}
+
+/* تصنيفات المشاريع */
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--accent);
+    color: #111;
+    border-color: var(--accent);
+}
+
+/* شبكة المشاريع */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+/* بطاقة المشروع */
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.project-card.hidden {
+    display: none;
+}
+
+/* غلاف المشروع */
+
+.project-cover {
+    height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.project-cover span {
+    font-size: 48px;
+}
+
+.project-cover small {
+    font-size: 10px;
+    letter-spacing: 3px;
+    direction: ltr;
+}
+
+.cover-one {
+    background: linear-gradient(135deg,#172b45,#274f70);
+}
+
+.cover-two {
+    background: linear-gradient(135deg,#54251e,#a34b29);
+}
+
+.cover-three {
+    background: linear-gradient(135deg,#25204e,#514b91);
+}
+
+/* محتوى البطاقة */
+
+.project-content {
+    padding: 22px;
+}
+
+.project-type {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.project-content h3 {
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.project-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    min-height: 75px;
+}
+
+/* زر التفاصيل */
+
+.project-details {
+    margin-top: 15px;
+    background: transparent;
+    color: var(--accent);
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* نافذة المشروع */
+
+.project-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,0.8);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-modal.open {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    padding: 35px 25px;
+}
+
+.modal-content h2 {
+    margin-top: 15px;
+}
+
+.modal-content p {
+    color: var(--muted);
+    line-height: 2;
+}
+
+.close-modal {
+    position: absolute;
+    left: 18px;
+    top: 15px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-tech {
+    display: block;
+    color: var(--accent);
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* الهاتف */
+
+@media (max-width: 500px) {
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-cover {
+        height: 150px;
+    }
+
+/* ==============================
+   ACHIEVEMENTS SECTION
+============================== */
+
+.achievements-section {
+    padding: 100px 8%;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.achievement-card {
+    position: relative;
+    padding: 28px;
+    min-height: 245px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: transform .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease;
+    overflow: hidden;
+}
+
+.achievement-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s ease;
+}
+
+.achievement-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .15);
+}
+
+.achievement-card:hover::before {
+    transform: scaleX(1);
+}
+
+.achievement-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    background: rgba(255, 154, 60, .12);
+    border-radius: 15px;
+    margin-bottom: 22px;
+}
+
+.achievement-status {
+    position: absolute;
+    top: 28px;
+    left: 25px;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(255, 154, 60, .12);
+    padding: 6px 11px;
+    border-radius: 20px;
+}
+
+.achievement-card h3 {
+    color: var(--text);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.achievement-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.achievement-category {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.achievement-upcoming {
+    border-style: dashed;
+    opacity: .8;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .achievements-section {
+        padding: 75px 5%;
+    }
+
+    .achievements-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .achievement-card {
+        min-height: auto;
+        padding: 24px;
+    }
+
+/* ==============================
+   CONTACT SECTION
+============================== */
+
+.contact-section {
+    padding: 100px 8%;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 45px;
+    margin-top: 50px;
+    align-items: start;
+}
+
+.contact-info {
+    padding: 30px 0;
+}
+
+.contact-label {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.contact-info h3 {
+    color: var(--text);
+    font-size: 30px;
+    margin: 20px 0;
+}
+
+.contact-info > p {
+    color: var(--muted);
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.contact-info-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    margin-bottom: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.contact-info-icon {
+    font-size: 25px;
+}
+
+.contact-info-card strong,
+.contact-info-card small {
+    display: block;
+}
+
+.contact-info-card strong {
+    color: var(--text);
+    margin-bottom: 7px;
+}
+
+.contact-info-card small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.contact-social {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.contact-form {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text);
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    transition: border-color .3s ease;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--muted);
+    opacity: .7;
+}
+
+.contact-submit {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #111;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.contact-submit:hover {
+    transform: translateY(-3px);
+    opacity: .9;
+}
+
+.contact-submit span {
+    margin-right: 8px;
+}
+
+.contact-feedback {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--accent);
+}
+
+/* Mobile */
+
+@media (max-width: 800px) {
+    .contact-section {
+        padding: 75px 5%;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .contact-info h3 {
+        font-size: 25px;
+    }
+
+    .contact-form {
+        padding: 22px;
+    }
+}

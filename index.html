@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>الوادي | AL WADI</title>
+
+    <meta name="description"
+    content="الموقع الشخصي للوادي، مساحة للتعلم والإبداع والتطوير.">
+  
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- رأس الموقع -->
+    <header>
+
+
+<nav>
+    <a href="#" class="logo">الوادي</a>
+<button
+    id="menu-btn"
+    aria-label="فتح القائمة"
+    aria-expanded="false"
+    aria-controls="nav-links">
+    ☰
+</button>
+
+    <ul id="nav-links">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#about">من أنا</a></li>
+        <li><a href="#skills">مهاراتي</a></li>
+        <li><a href="#projects">مشاريعي</a></li>
+        <li><a href="#contact">تواصل معي</a></li>
+        <a href="#achievements">الإنجازات</a>
+    </ul>
+
+    <button id="theme-btn">تغيير المظهر</button>
+</nav>
+
+
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+
+        <!-- القسم الرئيسي -->
+        
+<section id="home">
+
+    <div class="hero-content">
+
+        <p class="hero-label">
+            مرحباً بك في موقعي الشخصي
+        </p>
+
+        <h1>
+            أنا الوادي
+            <br>
+            أصنع أفكاري وأطور مهاراتي
+        </h1>
+
+        <p>
+            أتعلم التكنولوجيا والبرمجة،
+            وأسعى إلى تحويل الأفكار إلى مشاريع حقيقية.
+        </p>
+
+        <a href="#projects">
+            استكشف مشاريعي
+        </a>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="profile-card">
+
+            <div class="profile-symbol">
+                و
+            </div>
+
+            <h2>AL WADI</h2>
+
+            <p>LEARN • CREATE • DEVELOP</p>
+
+            <div class="profile-line"></div>
+
+            <span>Technology & Development</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- قسم التعريف -->
+        
+<section id="about">
+
+    <div class="about-heading">
+        <span class="section-label">ABOUT ME</span>
+        <h2>من أنا؟</h2>
+        <p>تعرف على الوادي ورحلته في عالم التكنولوجيا.</p>
+    </div>
+
+    <div class="about-card">
+
+        <div class="about-avatar">
+            و
+        </div>
+
+        <div class="about-info">
+
+            <h3>مرحباً، أنا الوادي</h3>
+
+            <p>
+                أنا شخص مهتم بالتكنولوجيا والبرمجة
+                وتطوير المواقع والأنظمة.
+                أحب البحث واكتشاف التقنيات الجديدة،
+                وأسعى إلى تحويل أفكاري إلى مشاريع حقيقية.
+            </p>
+
+            <div class="about-details">
+
+                <div class="detail-item">
+                    <span>مجال الاهتمام</span>
+                    <strong>التكنولوجيا والبرمجة</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>التخصصات التي أتعلمها</span>
+                    <strong>Web Development & Linux</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>هدفي</span>
+                    <strong>بناء مشاريع تقنية مبتكرة</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- قسم المهارات -->
+        
+<section id="skills">
+
+    <div class="skills-heading">
+
+        <span class="section-label">MY SKILLS</span>
+
+        <h2>مهاراتي التقنية</h2>
+
+        <p>
+            التقنيات التي أتعلمها وأطور معرفتي بها باستمرار.
+        </p>
+
+    </div>
+
+    <div class="skills-container">
+
+        <button class="skill-card active"
+            data-skill="html"
+            aria-pressed="true">
+
+            <span class="skill-icon">🌐</span>
+            <strong>HTML</strong>
+            <small>Web Structure</small>
+
+        </button>
+
+        <button class="skill-card"
+            data-skill="css"
+            aria-pressed="false">
+
+            <span class="skill-icon">🎨</span>
+            <strong>CSS</strong>
+            <small>Web Design</small>
+
+        </button>
+
+        <button class="skill-card"
+            data-skill="javascript"
+            aria-pressed="false">
+
+            <span class="skill-icon">⚡</span>
+            <strong>JavaScript</strong>
+            <small>Web Interaction</small>
+
+        </button>
+
+        <button class="skill-card"
+            data-skill="python"
+            aria-pressed="false">
+
+            <span class="skill-icon">🐍</span>
+            <strong>Python</strong>
+            <small>Programming</small>
+
+        </button>
+
+        <button class="skill-card"
+            data-skill="linux"
+            aria-pressed="false">
+
+            <span class="skill-icon">🐧</span>
+            <strong>Linux</strong>
+            <small>Operating Systems</small>
+
+        </button>
+
+    </div>
+
+    <div class="skill-details" id="skill-details"
+        aria-live="polite">
+
+        <span class="section-label">
+            SELECTED TECHNOLOGY
+        </span>
+
+        <h3 id="skill-title">HTML</h3>
+
+        <p id="skill-description">
+            لغة بناء صفحات الويب وتحديد هيكل المحتوى.
+        </p>
+
+        <span class="learning-status">
+            <span class="status-dot"></span>
+            مجال أتعلمه وأطوره
+        </span>
+
+    </div>
+
+</section>
+
+
+        <!-- قسم المشاريع -->
+        
+<section id="projects">
+
+    <div class="projects-heading">
+        <span class="section-label">MY WORK</span>
+        <h2>مشاريعي</h2>
+        <p>مجموعة من الأفكار والتطبيقات التي أعمل على تطويرها.</p>
+    </div>
+
+    <!-- تصنيفات المشاريع -->
+    <div class="project-filters">
+
+        <button class="filter-btn active" data-filter="all">
+            الكل
+        </button>
+
+        <button class="filter-btn" data-filter="web">
+            مواقع الويب
+        </button>
+
+        <button class="filter-btn" data-filter="app">
+            التطبيقات
+        </button>
+
+        <button class="filter-btn" data-filter="learning">
+            تجارب التعلم
+        </button>
+
+    </div>
+
+    <!-- بطاقات المشاريع -->
+    <div class="projects-grid">
+
+        <article class="project-card" data-category="web">
+
+            <div class="project-cover cover-one">
+                <span>🌐</span>
+                <small>WEB DEVELOPMENT</small>
+            </div>
+
+            <div class="project-content">
+
+                <span class="project-type">موقع شخصي</span>
+
+                <h3>AL WADI</h3>
+
+                <p>
+                    موقع شخصي لعرض المهارات والمشاريع
+                    والتعريف بالمطور.
+                </p>
+
+                <button class="project-details"
+                    data-project="wadi">
+                    عرض التفاصيل ←
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <article class="project-card" data-category="app">
+
+            <div class="project-cover cover-two">
+                <span>🍔</span>
+                <small>WEB APPLICATION</small>
+            </div>
+
+            <div class="project-content">
+
+                <span class="project-type">تطبيق ويب</span>
+
+                <h3>Blaze Burger</h3>
+
+                <p>
+                    مشروع لإدارة المنتجات والطلبات
+                    باستخدام Python وFlask.
+                </p>
+
+                <button class="project-details"
+                    data-project="blaze">
+                    عرض التفاصيل ←
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <article class="project-card" data-category="learning">
+
+            <div class="project-cover cover-three">
+                <span>💻</span>
+                <small>PROGRAMMING</small>
+            </div>
+
+            <div class="project-content">
+
+                <span class="project-type">مشروع تعليمي</span>
+
+                <h3>Python Projects</h3>
+
+                <p>
+                    مجموعة من التجارب البرمجية
+                    والتطبيقات التعليمية.
+                </p>
+
+                <button class="project-details"
+                    data-project="python">
+                    عرض التفاصيل ←
+                </button>
+
+            </div>
+
+        </article>
+    
+    </div>
+
+    <!-- نافذة تفاصيل المشروع -->
+    <div class="project-modal" id="project-modal"
+        aria-hidden="true">
+
+        <div class="modal-content">
+
+            <button id="close-modal"
+                class="close-modal"
+                aria-label="إغلاق">
+                ✕
+            </button>
+
+            <span class="section-label">
+                PROJECT DETAILS
+            </span>
+
+            <h2 id="modal-title">اسم المشروع</h2>
+
+            <p id="modal-description">
+                تفاصيل المشروع
+            </p>
+
+            <span id="modal-tech" class="modal-tech">
+                التقنيات
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+      
+      <!-- Achievements Section -->
+<section id="achievements" class="achievements-section">
+    <div class="section-heading">
+        <span class="section-label">MY JOURNEY</span>
+        <h2>إنجازاتي <span>ومراحلي</span></h2>
+        <p>
+            محطات من رحلتي في تعلم البرمجة وتطوير المشاريع.
+        </p>
+    </div>
+
+    <div class="achievements-grid">
+
+        <article class="achievement-card">
+            <div class="achievement-icon">🌐</div>
+            <span class="achievement-status">مكتمل</span>
+            <h3>بناء الهيكل الأساسي</h3>
+            <p>
+                إنشاء صفحات الموقع وتنظيم الأقسام باستخدام HTML.
+            </p>
+            <div class="achievement-category">HTML</div>
+        </article>
+
+        <article class="achievement-card">
+            <div class="achievement-icon">🎨</div>
+            <span class="achievement-status">مكتمل</span>
+            <h3>تصميم واجهة احترافية</h3>
+            <p>
+                تطوير التصميم والألوان والتجاوب مع شاشات الهواتف.
+            </p>
+            <div class="achievement-category">CSS</div>
+        </article>
+
+        <article class="achievement-card">
+            <div class="achievement-icon">⚡</div>
+            <span class="achievement-status">مكتمل</span>
+            <h3>إضافة التفاعلات</h3>
+            <p>
+                تنفيذ القائمة المتحركة والوضع الليلي والمهارات التفاعلية.
+            </p>
+            <div class="achievement-category">JavaScript</div>
+        </article>
+
+        <article class="achievement-card">
+            <div class="achievement-icon">🚀</div>
+            <span class="achievement-status">مكتمل</span>
+            <h3>معرض المشاريع</h3>
+            <p>
+                بناء بطاقات المشاريع مع التصنيف ونافذة التفاصيل.
+            </p>
+            <div class="achievement-category">Web Development</div>
+        </article>
+
+        <article class="achievement-card achievement-upcoming">
+            <div class="achievement-icon">🏆</div>
+            <span class="achievement-status">قيد التطوير</span>
+            <h3>المرحلة القادمة</h3>
+            <p>
+                تطوير قسم التواصل وتحسين تجربة الموقع بالكامل.
+            </p>
+            <div class="achievement-category">Coming Soon</div>
+        </article>
+
+    </div>
+</section>
+
+
+        <!-- قسم التواصل -->
+        
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section">
+
+    <div class="section-heading">
+        <span class="section-label">GET IN TOUCH</span>
+        <h2>لنتواصل <span>معاً</span></h2>
+        <p>هل لديك فكرة أو مشروع؟ يسعدني استقبال رسالتك.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <span class="contact-label">CONTACT ME</span>
+            <h3>لنصنع شيئاً مميزاً</h3>
+
+            <p>
+                أرحب بالأفكار الجديدة والمشاريع البرمجية
+                وفرص التعلم والتعاون.
+            </p>
+
+            <div class="contact-info-card">
+                <span class="contact-info-icon">✉️</span>
+                <div>
+                    <strong>البريد الإلكتروني</strong>
+                    <small>أضف بريدك الإلكتروني هنا</small>
+                </div>
+            </div>
+
+            <div class="contact-info-card">
+                <span class="contact-info-icon">💻</span>
+                <div>
+                    <strong>مجالات الاهتمام</strong>
+                    <small>Web Development · Python · Linux</small>
+                </div>
+            </div>
+
+            <div class="contact-social">
+                <span>AL WADI</span>
+                <span>Personal Portfolio</span>
+            </div>
+        </div>
+
+        <form class="contact-form" id="contact-form">
+
+            <div class="form-group">
+                <label for="contact-name">الاسم</label>
+                <input
+                    type="text"
+                    id="contact-name"
+                    placeholder="اكتب اسمك"
+                    required
+                    minlength="2"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="contact-email">البريد الإلكتروني</label>
+                <input
+                    type="email"
+                    id="contact-email"
+                    placeholder="example@email.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="contact-subject">الموضوع</label>
+                <input
+                    type="text"
+                    id="contact-subject"
+                    placeholder="موضوع الرسالة"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="contact-message">الرسالة</label>
+                <textarea
+                    id="contact-message"
+                    rows="5"
+                    placeholder="اكتب رسالتك هنا..."
+                    required
+                    minlength="10"
+                ></textarea>
+            </div>
+
+            <button type="submit" class="contact-submit">
+                تحقق من الرسالة
+                <span>←</span>
+            </button>
+
+            <p id="contact-feedback" class="contact-feedback"
+               role="status" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+</section>
+
+
+    </main>
+
+    <!-- نهاية الموقع -->
+    <footer>
+
+        <p>جميع الحقوق محفوظة © 2026 - الوادي</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
